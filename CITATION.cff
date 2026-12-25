@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Periodic displacement in an iterative equation on the positive integers"
+authors:
+  - family-names: "Sun"
+    given-names: "Yufeng"
+    email: "sundaemon2003@gmail.com"
+date-released: "2026-12-23"
+keywords:
+  - iterative functional equation
+  - periodic displacement
+  - finite permutation action
+  - quasiconvex subgroup
+preferred-citation:
+  type: article
+  title: "Periodic displacement in an iterative equation on the positive integers"
+  authors:
+    - family-names: "Sun"
+      given-names: "Yufeng"
+  year: 2026

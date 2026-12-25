@@ -1,0 +1,106 @@
+\section{\Lang{Introduction}{引言}}\label{sec:intro}
+\Lang{Let \(\N=\{1,2,\ldots\}\). For a positive integer \(k\), consider the equation}
+{记 \(\N=\{1,2,\ldots\}\)。给定正整数 \(k\)，考虑方程}
+\begin{equation}
+ f(f(n))=f(n+1)+k,\qquad f\colon\N\longrightarrow\N .
+ \label{eq:rec}
+\end{equation}
+\Lang{The translation \(f(n)=n+k+1\) solves \eqref{eq:rec}. Are there other solutions for which \(f(n)-n\) is periodic? Bašić~\cite{basic} asked when the more general equation \(f^q(n)=f(n+1)+k\) has a solution, where \(f^q\) is the \(q\)-fold iterate. His existence theorem gives the translation in the case \(q=2\), \(k>0\). He also classified the solutions for \(q=3\), \(k=1\), finding in particular a solution with nonconstant periodic displacement. Here we fix \(q=2\) and treat every positive \(k\).}
+{平移 \(f(n)=n+k+1\) 是 \eqref{eq:rec} 的一个解。是否还有别的解，使 \(f(n)-n\) 成为周期数列？{\bibLatin Bašić}~\cite{basic} 研究了更一般的方程 \(f^q(n)=f(n+1)+k\) 的可解性，其中 \(f^q\) 表示 \(q\) 次迭代。当 \(q=2\)、\(k>0\) 时，他的存在性定理给出上述平移解；在 \(q=3\)、\(k=1\) 的情形，他给出了全部解，其中有非恒定的周期位移。这里固定 \(q=2\)，讨论所有正整数 \(k\)。}
+\begin{theorem}\label{th:main}
+\Lang{For every \(k\ge1\), there are a nontranslation solution of \eqref{eq:rec} and an integer \(p\ge2\) such that}
+{对每个 \(k\ge1\)，方程 \eqref{eq:rec} 都有一个非平移解，并且存在整数 \(p\ge2\)，使得}
+\[
+ f(n+p)=f(n)+p\qquad(n\ge1).
+\]
+\Lang{For each fixed \(k\ge2\), both the first value \(f(1)\) and the least period of \(f(n)-n\) can be arbitrarily large.}
+{对每个固定的 \(k\ge2\)，在这类解中，首项 \(f(1)\) 与数列 \(f(n)-n\) 的最小周期均无上界。}
+\end{theorem}
+\Lang{For \(k=1\) one can take \(3,10,11,6,1,2\) as the first six values and add six from one block to the next. Below we construct the solutions for \(k\ge2\). The proof begins with the first block of a putative solution. Its residues specify one permutation; the numbers of whole blocks in its values specify the rest of the data. A useful choice is to let those numbers be either zero or one. We describe this choice by marking a few arrows in a graph.}
+{当 \(k=1\) 时，前六项可取 \(3,10,11,6,1,2\)，以后每六项比上一组对应项大六。以下构造 \(k\ge2\) 时的解。先看解的第一组 \(p\) 项：它们的余数给出一个置换，而商说明每一项落在第几组。我们将这些商选为零或一，并在图上标出商为一的箭头。}
+
+\Lang{The finite construction must preserve the marked arrows and make the successor a single cycle. The latter condition is stronger than transitivity of the group action. We give a way to join the successor cycles while preserving a copy of the marked graph. It is related to cross-joining surface covers~\cite{bakercooper} and to joining dessins~\cite{jones}: here the pieces to be exchanged are specified by positions in relators. A geometric argument then supplies the finite action to which the joining can be applied.}
+{有限构造既要保留这些标记边，又要使后继置换只有一个循环。群的作用即使传递，后继置换也可能有多个循环。为此，我们给出一种重接循环的方法，同时留下一份标记图。这与曲面覆盖的交叉拼接~\cite{bakercooper} 及组合图的拼接~\cite{jones} 有关；这里用边在关系字中的位置来指定要交换的路径片段。最后用几何方法构造可实行这种重接的有限作用。}
+
+\section{\Lang{The first block of a solution}{由第一组数到有限置换}}\label{sec:firstblock}
+\Lang{Suppose that \(f(n+p)=f(n)+p\). For \(0\le i<p\) there are unique integers \(F(i)\) and \(w(i)\) with}
+{设 \(f(n+p)=f(n)+p\)。对 \(0\le i<p\)，唯一地写成}
+\[
+ f(i+1)-1=F(i)+p w(i),\qquad 0\le F(i)<p,\qquad w(i)\ge0.
+\]
+\Lang{In fact \(F\) is a permutation. If \(f(u)=f(v)\) for \(u<v\), then \eqref{eq:rec} gives \(f(u+1)=f(v+1)\); induction would make \(f\) periodic on a tail, contradicting \(f(n+p)=f(n)+p\). If two first-block values have the same remainder, the smaller value can be shifted forward by whole blocks to equal the larger one, contradicting injectivity.}
+{这里的 \(F\) 实为置换。若 \(u<v\) 而 \(f(u)=f(v)\)，由 \eqref{eq:rec} 得 \(f(u+1)=f(v+1)\)，归纳即知 \(f\) 从某项起周期，这与 \(f(n+p)=f(n)+p\) 矛盾。若第一组有两项的余数相同，把较小一项的输入向后移若干组，便能使两个输出相等，又与单射性矛盾。}
+
+\Lang{Thus \(w(i)\) is the number of whole blocks before \(f(i+1)\). Let \(T(i)=i+1\pmod p\). Equation~\eqref{eq:rec}, reduced modulo \(p\), says \(F^2=T^kFT\). This only gives equality of remainders. For instance, setting all \(w(i)=0\) cannot work: on the left, the value stays in the first block for every input in that block; on the right, the initial successor already enters the second block at \(i=p-1\). The following criterion says exactly which block numbers are needed.}
+{数 \(w(i)\) 就是 \(f(i+1)\) 前面有多少组完整的 \(p\) 项。记 \(T(i)=i+1\pmod p\)。方程~\eqref{eq:rec} 两边取模，得 \(F^2=T^kFT\)，但这只保证余数相等。例如，若令所有 \(w(i)=0\)，则第一组的输入经左边两次作用仍在第一组；右边在 \(i=p-1\) 时，第一步已经进入第二组。下面的引理给出两边组号相等的确切条件。}
+
+\Lang{We compose maps from right to left. In a graph, however, we list the letters of a path in the order in which they are followed. Thus \(F^2=T^kFT\) is written as a comparison between the paths \(FF\) and \(TFT^k\). When using right cosets we use the presentation in this path order.}
+{映射复合从右往左读；图上的路径则按走过的边依次记录。因而 \(F^2=T^kFT\) 对应两条路径 \(FF\) 和 \(TFT^k\)。用右陪集描述作用时，群的表示也采用后一种读法。}
+\[
+ \Gamma_k=\langle T,F\mid F^2=T^kFT\rangle .
+\]
+\begin{lemma}\label{lem:lift}
+\Lang{Suppose \((T,F)\) is a finite action of \(\Gamma_k\), with \(T\) a \(p\)-cycle. Assign weight \(1\) to the \(T\)-edge entering \(0\), weight \(0\) to all other \(T\)-edges, and nonnegative integer weights \(w\) to the \(F\)-edges. Here \(0,\ldots,p-1\) are the phases in \(T\)-order. If the two paths of each relation have equal total weights, then}
+{设 \((T,F)\) 是 \(\Gamma_k\) 的一个有限作用，\(T\) 为 \(p\)-循环，按 \(T\) 的顺序将相位记为 \(0,\ldots,p-1\)。赋予进入 \(0\) 的 \(T\)-边权重 \(1\)，其余 \(T\)-边权重 \(0\)，并给 \(F\)-边赋非负整数权重 \(w\)。若每个关系的两条路径权重相同，则}
+\begin{equation} f(pm+i+1)=F(i)+1+p\bigl(m+w(i)\bigr),
+ \quad 0\le i<p,\quad m\ge0,\label{eq:lift}\end{equation}
+\Lang{is a solution of \eqref{eq:rec} with period \(p\) in its displacement.}{为 \eqref{eq:rec} 的解，且其位移具有周期 \(p\)。}
+\end{lemma}
+\begin{proof}
+
+\Lang{Write \(t(i)=\mathbf1_{\{p-1\}}(i)\), and let \(\iota(i,m)=pm+i+1\). The lifted maps are}
+{记 \(t(i)=\mathbf1_{\{p-1\}}(i)\)，并设 \(\iota(i,m)=pm+i+1\)。两个提升映射为}
+\[
+ \begin{aligned}
+ \widetilde T(i,m)&=(Ti,m+t(i)), &\qquad \iota\widetilde T&=\iota+1,\\
+ \widetilde F(i,m)&=(Fi,m+w(i)), & \iota\widetilde F&=f\iota .
+ \end{aligned}
+\]
+\Lang{With \(z=F(Ti)\), the two relation paths give}
+{令 \(z=F(Ti)\)，两条关系路径给出}
+\begin{align}
+ \widetilde F^2(i,m)&=(F^2i,m+w(i)+w(Fi)),\\
+ \widetilde T^{\,k}\widetilde F\widetilde T(i,m)
+   &=\left(T^kz,m+t(i)+w(Ti)+\sum_{a=0}^{k-1}t(T^az)\right).
+ \label{eq:liftedrelation}
+\end{align}
+\Lang{Their first coordinates agree by the finite group relation, and their second coordinates agree by the weight hypothesis. Nonnegative weights preserve \(m\ge0\), so applying \(\iota\) proves the recurrence on positive integers. Replacing \(m\) by \(m+1\) proves \(f(n+p)=f(n)+p\).}
+{第一坐标由有限群的关系相等，第二坐标由权重条件相等。权重非负保证 \(m\ge0\) 不变，故作用 \(\iota\) 后得到正整数上的原方程。将 \(m\) 换成 \(m+1\) 即得 \(f(n+p)=f(n)+p\)。}
+
+\end{proof}
+\Lang{Figure~\ref{fig:carry} shows the only successor edge that changes the block number.}{图~\ref{fig:carry} 中标出了唯一改变组号的后继边。}
+\input{figures/carry.tex}
+\subsection{\Lang{Choosing which arrows to mark}{如何选取标记边}}
+\Lang{There is a useful restriction on the marks to be chosen. Summing the equality of weights over all starting phases gives \(2\sum w=\sum w+1+k\). Thus a particularly simple choice is to place unit weights on exactly \(k+1\) distinct \(F\)-edges. If \(o\) is the root, \(q=F(o)\), and \(B\) is the set of their targets, the marked occurrences on the two paths have terminal multisets}
+{这给所选标记一个简单约束。对所有初相位求和，得到 \(2\sum w=\sum w+1+k\)。因此可尝试在恰好 \(k+1\) 条不同的 \(F\)-边上赋单位权。若 \(o\) 是根，\(q=F(o)\)，\(B\) 为这些边的终点集合，则两条路径中标记出现所对应的关系终点的多重集为}
+\begin{equation} B\uplus F(B)
+ = \{o,To,\ldots,T^{k-1}o,T^kq\}\uplus T^kB . \label{eq:balance}\end{equation}
+\Lang{A consecutive \(T^k\)-chain cancels most terms. Put}
+{取一条连续的 \(T^k\)-链便可消去多数项。设}
+\begin{equation}
+ \begin{gathered}
+ P_j=T^{jk}F\quad(1\le j\le k+1),\\
+ Q_1=T^{k(k+2)}F,\qquad Q_j=T^{j-2}\quad(2\le j\le k+1).
+ \end{gathered}
+ \label{eq:chain}
+\end{equation}
+
+\Lang{Write \(P_j=P_j(o)\) and \(Q_j=Q_j(o)\) in the following computation. In the indicated chart, as multisets,}
+{在下面的运算中，简记 \(P_j=P_j(o)\)、\(Q_j=Q_j(o)\)。对所选图样，在多重集意义下有}
+\[
+ \begin{aligned}
+ B&=\{P_1,\ldots,P_{k+1}\},\\
+ T^kB&=\{P_2,\ldots,P_{k+1},Q_1\},\\
+ F(B)&=\{Q_1,\ldots,Q_{k+1}\}.
+ \end{aligned}
+\]
+\Lang{The remaining targets on the right of \eqref{eq:balance} are exactly \(P_1,Q_2,\ldots,Q_{k+1}\); thus equality holds pointwise in the terminal phase, which determines the start of a relation path.}
+{式 \eqref{eq:balance} 右侧余下的终点恰是 \(P_1,Q_2,\ldots,Q_{k+1}\)。故等式对每一终相位成立，而终相位唯一确定关系路径的起点。}
+
+\Lang{Take \(B=\{P_j(o)\}\) and require \(FP_j(o)=Q_j(o)\). These conditions are stronger than just a numerical conservation law. The second \(F\) occurrence at \(P_1(o)\) matches the initial \(T\) mark; at \(P_j(o)\) for \(j>1\) it matches the \(F\) mark ending at \(P_{j-1}(o)\). The first \(F\) occurrence ending finally at \(Q_1(o)\) matches the \(F\) mark ending at \(P_{k+1}(o)\). The remaining first \(F\) occurrences match the \(T\) mark in the final \(k\) steps, with \(j-2\) steps left. If the \(2(k+1)\) labels \(P_j(o),Q_j(o)\) are distinct, this is one match per affected relation. The indicated conditions hold at the root of the Schreier action of \(\Gamma_k\) on the right cosets of}
+{取 \(B=\{P_j(o)\}\)，并要求 \(FP_j(o)=Q_j(o)\)。这些等式不仅是总数守恒。以 \(P_1(o)\) 为终点的第二个 \(F\) 位置与最初的 \(T\) 标记匹配；对 \(j>1\)，则与终点为 \(P_{j-1}(o)\) 的 \(F\) 标记匹配。最终到达 \(Q_1(o)\) 的第一个 \(F\) 位置，与终点为 \(P_{k+1}(o)\) 的 \(F\) 标记匹配。其余第一个 \(F\) 位置与最后 \(k\) 步中的 \(T\) 标记匹配，标记之后尚余 \(j-2\) 步。若这 \(2(k+1)\) 个标签 \(P_j(o),Q_j(o)\) 互异，每个受影响的关系恰好有一对匹配。记}
+\begin{equation} L_k=\langle Q_j^{-1}FP_j:\ 1\le j\le k+1\rangle .\label{eq:sub}\end{equation}
+\Lang{In the right coset graph of \(L_k\), each generator in \eqref{eq:sub} fixes the root. This is exactly the assertion \(FP_j(o)=Q_j(o)\).}
+{在 \(L_k\) 的右陪集图中，\eqref{eq:sub} 中每个生成元都固定根点。这正是 \(FP_j(o)=Q_j(o)\)。}
+\Lang{The main task is to realize this finite pattern, with the stated distinctions, in an action where \(T\) is one cycle.}
+{接下来的任务，就是在 \(T\) 为单循环的作用中实现这个有限图样，并保持上述不等关系。}

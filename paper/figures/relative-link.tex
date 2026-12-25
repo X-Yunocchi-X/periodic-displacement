@@ -1,0 +1,15 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.15cm, every node/.style={inner sep=2pt}]
+\foreach \i in {0,1,2,3}{
+  \node (p\i) at (\i,1) {$p_{\i}$};
+  \node (m\i) at (\i,0) {$m_{\i}$};
+  \draw (p\i)--(m\i);
+}
+\draw (p0)--(p1)--(p2)--(p3);
+\draw (m0) to[bend right=24] (m3);
+\draw[very thick,blue!70!black] (p0)--(p1)--(p2)--(p3)--(m3) to[bend left=24] (m0)--(p0);
+\end{tikzpicture}
+\caption{\Lang{A six-cycle in the link when \(k=3\). The positive rail has step \(1\), the negative rail has step \(3\), and the joining edges preserve the index. Edges outside this index window are not shown.}{\(k=3\) 时链接中的一个六边回路。正轨步长为 \(1\)，负轨步长为 \(3\)，连接边保持下标不变。图中省略了下标窗口外的边。}}
+\label{fig:relative-link}
+\end{figure}

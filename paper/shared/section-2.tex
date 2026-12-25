@@ -1,0 +1,53 @@
+\section{\Lang{Joining the cycles of a permutation}{怎样把多个循环接成一个}}\label{sec:join}
+\Lang{For a permutation, exchanging the targets of two arrows on different cycles joins those cycles. We would like to do this to \(T\) without breaking any group relation. A useful way to see which other arrows must change is to draw the path of each relator before the exchange.}
+{设一置换有两个循环，各取一条箭头，交换它们的终点，两圈就接成一圈。我们要对 \(T\) 作同样的事，同时保持群的关系成立。为看清还有哪些箭头必须一起改动，先把关系字在原图中走过的路径画出来。}
+
+\Lang{Fix a finite action of a finitely presented group, with a distinguished generator \(T\). Mark some arrows and label their two ends low and high. The labels belong to the arrow ends: the same vertex may serve different roles on different arrows. On each relator path we record the starting vertex and the position of every letter, including repeated or inverse letters.}
+{固定一个有限表示群的有限作用，并选定生成元 \(T\)。在若干箭头上作标记，分别称其两端为低端和高端。名称只用于区分一条箭头的两端；同一顶点在不同箭头上可以充当不同的端。读每条关系路径时，记录起点与每个字母在关系字中的位置，重复字母和逆字母也照常编号。}
+\begin{lemma}\label{lem:match}
+\Lang{Suppose the marked crossings on every affected relator boundary alternate between low-to-high and high-to-low. A permutation of the marked arrows may be used to permute their high ends if it preserves generator and orientation and carries the indexed endpoints of each high arc to those of another high arc of the same relator. The rewired arrows still define an action of the presented group.}
+{设每条受影响的关系边界穿过标记时，从低到高与从高到低交替出现。若标记边的置换保持生成元和方向，并把每条高侧弧的带编号端点送到同一关系的另一条高侧弧的相应端点，则可按此置换重接高端。重接后仍得到原表示群的一个作用。}
+\end{lemma}
+\begin{proof}
+\Lang{Cut each affected boundary at the marked crossings. An arc between a crossing into the high end and the next crossing out is a high arc. The other arcs are low. A given arrow and position determine the starting point of its relator path, by inverting its prefix. Consequently the endpoint rule permutes the high arcs and preserves their positions. For each generator, separately permute marked high targets and marked high sources. Their source and target sets do not interfere, and the resulting edges are still bijective. Retain the low arcs of each old boundary and insert the prescribed high arcs. At every cut the two new halves are joined by precisely the new generator arrow (or its inverse). Each assembled loop reads the same relator. Its distinguished start is either in its retained low arc or in an inserted high arc at the same indexed corner. Thus every old distinguished start occurs once in the new loops, and the unaffected boundaries are unchanged.}
+{在各标记穿越处切开受影响的边界。从进入高端到下一次离开高端之间为高侧弧，其余为低侧弧。给定边及其在关系字中的位置，逆读此前的前缀即可确定起点。故端点规则确实置换高侧弧，并保持位置。对每个生成元分别置换标记边的高端终点和高端起点；两种重接所用的端点集合互不干扰，生成元仍为双射。保留各旧边界的低侧弧，插入指定的高侧弧。在每个切口处，新生成元边或其逆把两段接起。每条拼出的闭路仍读出同一关系。关系的指定起点，或者在保留的低侧弧上，或者随插入的高侧弧移到同一个编号处。因此每个旧指定起点在新闭路中仍恰好出现一次；其余边界不变。}
+
+\Lang{At the level of permutations the rewiring is explicit. Let \(P_g\) be an old generator permutation, let \(\sigma_g\) permute the chosen high sources, and let \(\tau_g\) permute the chosen high targets, extending both permutations by the identity. For each old forward edge \(x\to P_gx\), its rewired source is \(\sigma_gx\), and its rewired target is \(\tau_gP_gx\). Thus}
+{在置换层面，重接可写成显式公式。设 \(P_g\) 是生成元的旧置换，\(\sigma_g\) 置换所选高端起点，\(\tau_g\) 置换所选高端终点，两者在其余点上均为恒等。旧正向边 \(x\to P_gx\) 重接后的起点为 \(\sigma_gx\)，终点为 \(\tau_gP_gx\)。因此}
+\[
+ P'_g=\tau_gP_g\sigma_g^{-1},\qquad
+ P'_g(\sigma_gx)=\tau_g(P_gx),\qquad
+ (P'_g)^{-1}(\tau_gP_gx)=\sigma_gx .
+\]
+\Lang{For a backward letter one uses the last equality. These slot identities explain why the boundary argument works even when one actual arrow occurs several times in a relator: its positions in the word still have distinct labels.}
+{遇到反向字母时使用最后一个等式。即使同一条实际边在一个关系中出现多次，边界论证仍然有效：它在关系字中的各次出现有不同的位置编号。}
+\end{proof}
+\Lang{Figure~\ref{fig:splice} illustrates an exchange of targets.}{图~\ref{fig:splice} 示意两条箭头如何交换终点。}
+\input{figures/splice.tex}
+\Lang{When each affected boundary has just two crossings, this is the usual exchange of one arc on each side. In general two arcs from one old boundary may be sent to different boundaries: the lemma requires preservation of the indexed arcs, not that whole boundaries be sent together. In particular it applies to compatible simultaneous changes with overlapping affected boundaries. The signed number of crossings alone does not provide this compatibility.}
+{若每条受影响的边界恰穿越两次，这就是对换一侧的弧。一般情形下，同一旧边界的两条弧可以分别送入不同边界：引理要求带编号的弧匹配，而不要求整条边界成组移动。因此，只要满足该匹配，受影响的边界可以重叠。仅有正负穿越次数相抵不能确保这一点。}
+\begin{theorem}\label{th:join}
+\Lang{In the setting of Lemma~\ref{lem:match}, suppose all marked \(T\)-arrows point from low to high and every old \(T\)-cycle contains one. Let \(E\) index these arrows by their targets, let \(\alpha\) take an index to the next mark on its old cycle, and let \(U\) be a group of compatible permutations of the marks, acting on \(E\). Suppose \(\langle\alpha,U\rangle\) is transitive on \(E\). Also suppose there is a separate collection of marks, with exactly one \(T\)-arrow and two opposite crossings in each of its affected boundaries, whose edges and boundaries are disjoint from the first marks and their boundaries. Then finitely many copies of \(X\) can be reconnected so that \(T\) has just one cycle. Any prescribed finite number of unused copies of the second collection and any specified local subgraph avoiding the first marked arrows in those copies can be kept unchanged.}
+{在引理 \ref{lem:match} 的条件下，设所有标记的 \(T\)-边都从低到高，每个旧 \(T\)-循环至少含有一条。以终点给这些边编号，记编号集为 \(E\)，令 \(\alpha\) 将每个编号送到旧循环中的下一条标记边；相容的标记置换群 \(U\) 作用于 \(E\)。假设 \(\langle\alpha,U\rangle\) 在 \(E\) 上传递。另有一组标记，其中恰有一条 \(T\)-边，每条受影响的边界恰有两次方向相反的穿越；这组标记的边和受影响的边界与第一组的边和受影响的边界均不相交。则可重接 \(X\) 的有限多个副本，使 \(T\) 只有一个循环。对于第二组标记，可以按要求保留任意有限多个未动副本，以及这些副本中避开第一组标记边的指定局部子图。}
+\end{theorem}
+\begin{proof}
+\Lang{Arrange \(m\) copies cyclically. In copy \(s\), send the high ends of the first set of marks to copy \(s+1\) after applying \(h_s\in U\); choose representatives of the permutations on \(E\) if needed. Lemma~\ref{lem:match} applies to every changed boundary. The next-mark transition, recorded at the source of the marked \(T\)-edge with index \(e\), is}
+{将 \(m\) 个副本首尾排成一圈。在第 \(s\) 个副本中，用 \(h_s\in U\) 匹配第一组标记，将高端送到第 \(s+1\) 个副本；如有必要，先选取在 \(E\) 上诱导该置换的代表。每条变动的边界均可用引理 \ref{lem:match}。在编号为 \(e\) 的标记 \(T\)-边起点记录状态，则下一条标记的状态为}
+\[
+ (e,s)\longmapsto(\alpha h_s(e),s+1).
+\]
+\Lang{Every new \(T\)-cycle passes through a mark, so the task is to control its returns to copy zero. The factors \(a_s=\alpha h_s\) generate \(\langle\alpha,U\rangle\) as a monoid: \(\alpha\) has finite order, and \(h=\alpha^{-1}(\alpha h)\). Choose \(z\) so that the interval ending at the source of mark \(z\) contains the \(T\)-arrow from the second collection. By transitivity, for each \(e\in E\) we can choose a product taking \(e\) to \(z\). Arrange that these products appear as partial products \(g_{s(e)}\) at distinct copies \(s(e)\), where \(g_s=a_{s-1}\cdots a_0\). This is possible because one can pass from a given product \(g\) to any prescribed \(g'\) by appending a word for \(g'g^{-1}\) on the left. Nonempty identity words allow any needed extra copies. Finish by taking \(g_m=1\). In coordinates \(e'=g_s^{-1}e\) we then have}
+{每个新循环都会经过标记，所以只需控制它回到零号副本时的位置。因 \(\alpha\) 为有限阶且 \(h=\alpha^{-1}(\alpha h)\)，因子 \(a_s=\alpha h_s\) 生成的幺半群就是 \(\langle\alpha,U\rangle\)。令 \(z\) 为这样一个编号：在到达标记 \(z\) 的起点以前，最后一段未改动的路上经过第二组的那条 \(T\)-边。由传递性，每个 \(e\in E\) 都可由某个积送到 \(z\)。令 \(g_s=a_{s-1}\cdots a_0\)，把这些积依次安排为不同副本 \(s(e)\) 的部分积。确实，从 \(g\) 到 \(g'\)，只需在左边乘上表示 \(g'g^{-1}\) 的字；必要时还可插入非空的恒等字，以多留几个副本。最后取 \(g_m=1\)。改用坐标 \(e'=g_s^{-1}e\) 后，得到}
+\[
+ (e,s)\mapsto(a_se,s+1),\qquad
+ (e',s)\mapsto(e',s+1),\qquad
+ g_{s+1}^{-1}a_sg_s=1 .
+\]
+\Lang{Thus the selected marks meet every cycle after the first exchange exactly once. On the set of their sources, let \(\sigma\) be a cyclic permutation, extended by the identity on the other sources. For a final target switch the new successor is \(T_{\mathrm{new}}=T_{\mathrm{old}}\sigma\). Following one full unmodified interval carries the cut at \(x\) to the cut at \(\sigma x\). If the high end is the source instead, the new successor is \(T_{\mathrm{old}}\sigma^{-1}\), with the same conclusion.}
+{所以所选标记在第一次重接后的每个循环中恰出现一次。在这些起点上取一个循环置换 \(\sigma\)，在其余点上延拓为恒等。最后一次重接若交换终点，新后继为 \(T_{\mathrm{new}}=T_{\mathrm{old}}\sigma\)；走完一段未动区间，就从 \(x\) 处的切口走到 \(\sigma x\) 处的切口。若高端是起点，则新后继是 \(T_{\mathrm{old}}\sigma^{-1}\)，结论不变。}
+
+\Lang{Now cyclically exchange the marked high ends of the second collection in the assigned copies, using the identical matching between copies. Its affected boundaries were unchanged by the first operation, so the exchange is valid by Lemma~\ref{lem:match}. On \(T\) it cuts each cycle once and joins the resulting intervals in cyclic order. The unused copies keep their local data.}
+{现在在各分配到的副本之间，以同一位置匹配，循环交换第二组标记的高端。第一步没有改变这些标记所影响的边界，因此可再用引理 \ref{lem:match}。对 \(T\) 而言，这正好在每个循环中切开一次，然后把得到的区段按循环顺序接起来。未参与交换的副本保留其局部数据。}
+\end{proof}
+\Lang{One useful way to check transitivity is to put a vertex at each old \(T\)-cycle and to join those cycles which meet the same \(U\)-orbit of marks. This incidence graph is connected exactly when \(\langle\alpha,U\rangle\) is transitive.}
+{检验传递性时，可以把各旧 \(T\)-循环看作顶点，把与同一个 \(U\)-轨道相交的循环连起来。所得关联图连通，等价于 \(\langle\alpha,U\rangle\) 传递。}

@@ -1,0 +1,89 @@
+\ifdefined\AEMSubmission
+  \documentclass{birkjour}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=30mm]{geometry}
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\newif\ifzh
+\ifnum\SelectedLanguage=1\relax\zhtrue\else\zhfalse\fi
+\ifzh
+  \usepackage[no-math]{fontspec}
+  \IfFontExistsTF{Noto Serif CJK SC}{%
+    \setmainfont[AutoFakeSlant=0.17]{Noto Serif CJK SC}%
+    \newfontfamily\zhHeading{Noto Serif CJK SC}%
+  }{%
+    \IfFontExistsTF{FandolSong-Regular}{%
+      \setmainfont[AutoFakeSlant=0.17,AutoFakeBold=2]{FandolSong-Regular}%
+      \newfontfamily\zhHeading[AutoFakeBold=2]{FandolSong-Regular}%
+    }{%
+      \setmainfont[AutoFakeSlant=0.17,AutoFakeBold=2]{SimSun}%
+      \newfontfamily\zhHeading[AutoFakeBold=2]{SimSun}%
+    }%
+  }
+  \newfontfamily\bibLatin{Latin Modern Roman}
+  \input{shared/cjk-breaks.tex}
+  \renewcommand{\abstractname}{摘要}
+  \renewcommand{\proofname}{证明}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\refname}{\zhHeading 参考文献}
+\fi
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,unicode]{hyperref}
+\ifzh
+  \hypersetup{pdftitle={正整数上一类迭代方程的周期位移解},pdfauthor={孙语锋}}
+\else
+  \hypersetup{pdftitle={Periodic displacement in an iterative equation on the positive integers},pdfauthor={Yufeng Sun}}
+\fi
+\newcommand{\Lang}[2]{\ifzh#2\else#1\fi}
+\newcommand{\N}{\mathbb N}
+\newtheorem{theorem}{\Lang{Theorem}{定理}}[section]
+\newtheorem{lemma}[theorem]{\Lang{Lemma}{引理}}
+\newtheorem{proposition}[theorem]{\Lang{Proposition}{命题}}
+\newtheorem{corollary}[theorem]{\Lang{Corollary}{推论}}
+\ifdefined\AEMSubmission
+  \title[Periodic displacement on positive integers]{Periodic displacement in an iterative equation on the positive integers}
+  \input{author-metadata.tex}
+  \renewcommand{\subjclassname}{Mathematics Subject Classification (2020)}
+  \subjclass{Primary 39B12; Secondary 20F67, 20B25}
+  \keywords{Iterative functional equation, periodic displacement, finite permutation action, quasiconvex subgroup}
+\else
+  \title{\Lang{Periodic displacement in an iterative equation on the positive integers}{正整数上一类迭代方程的周期位移解}}
+  \author{\Lang{Yufeng Sun\\\small\href{mailto:sundaemon2003@gmail.com}{sundaemon2003@gmail.com}}{孙语锋\\\small\href{mailto:sundaemon2003@gmail.com}{sundaemon2003@gmail.com}}}
+  \date{\Lang{December 23, 2026}{2026 年 12 月 23 日}}
+\fi
+\begin{document}
+\emergencystretch=4em
+\raggedbottom
+\ifzh\raggedright\setlength{\parindent}{2em}\fi
+\ifdefined\AEMSubmission\else\maketitle\fi
+\begin{abstract}
+\Lang{For every positive integer \(k\), we construct a nontranslation solution \(f\colon\N\to\N\) of \(f(f(n))=f(n+1)+k\) for which \(f(n)-n\) is periodic. For fixed \(k\ge2\), the first value and the least displacement period are unbounded. A solution is obtained from a finite permutation action by specifying how its arrows pass from one block of integers to the next. To obtain this action, we join the cycles of a specified generator without changing a prescribed finite part of the action. The joining argument also applies to signed relators, including exchanges whose affected relator paths overlap.}
+{对每个正整数 \(k\)，我们构造方程 \(f(f(n))=f(n+1)+k\) 的一个非平移解 \(f\colon\N\to\N\)，使 \(f(n)-n\) 成为周期数列。固定 \(k\ge2\) 时，这类解的首项和最小周期都无上界。我们先规定有限置换作用中的哪些箭头跨入下一组整数，再由此构造正整数解。为得到所需的有限作用，把指定生成元的多个循环接成一个，同时保持给定的有限子图不变。该方法也适用于含逆字母的关系，包括重接所涉及的关系路径有重叠的情形。}
+\end{abstract}
+\ifdefined\AEMSubmission\maketitle\else
+\smallskip
+\noindent\textbf{\Lang{Keywords.}{关键词：}}
+\Lang{Iterative functional equation, periodic displacement, finite permutation action, quasiconvex subgroup.}
+{迭代函数方程，周期位移，有限置换作用，拟凸子群。}
+\par\noindent\textbf{MSC 2020.} 39B12; 20F67, 20B25.
+\fi
+\input{shared/section-1.tex}
+\input{shared/section-2.tex}
+\input{shared/section-3.tex}
+\input{shared/section-4.tex}
+\input{shared/section-5.tex}
+\input{shared/section-6.tex}
+\section*{\Lang{Supplementary material}{补充材料}}
+\Lang{The supplementary files provide the finite diagrams and scripts used in the small-parameter and surface examples.}
+{小参数情形与曲面群例子所用的有限图及核验程序附于补充材料。}
+\ifdefined\AEMSubmission\input{submission-notes.tex}\fi
+\bibliographystyle{amsplain}
+\begingroup
+\ifdefined\AEMSubmission\else\small\fi
+\ifzh\bibLatin\fi
+\bibliography{references}
+\endgroup
+\end{document}

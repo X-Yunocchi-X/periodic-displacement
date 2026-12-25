@@ -1,0 +1,86 @@
+\section{\Lang{The geometry of the marked recurrence}{递推标记图的几何}}
+\Lang{We check Theorem~\ref{th:source} for \((\Gamma_k,L_k,T)\), \(k\ge2\). The check separates the geometry of the specific relation from the finite-action argument. Write \(\chi(T)=1,\ \chi(F)=k+1\). Put \(x_i=T^{-i-k-1}FT^i\). Then \(T^{-1}x_iT=x_{i+1}\) and \(x_{i+k+1}x_i=x_{i+1}\). On the abstract free group with basis \(x_0,\ldots,x_k\) the substitution \(x_i\mapsto x_{i+1}\) for \(i<k\), \(x_k\mapsto x_1x_0^{-1}\) is an automorphism; its inverse sends \(x_0\) to \(x_k^{-1}x_0\) and \(x_i\) to \(x_{i-1}\) for \(i>0\). Substituting \(F=T^{k+1}x_0\) in the semidirect presentation gives the inverse presentation map. Thus \(\Gamma_k\) is free-by-cyclic and torsion-free.}
+{现对 \((\Gamma_k,L_k,T)\)（\(k\ge2\)）验证定理 \ref{th:source} 的条件。以下把具体关系的几何与有限作用的论证分开。记 \(\chi(T)=1,\ \chi(F)=k+1\)。设 \(x_i=T^{-i-k-1}FT^i\)，则 \(T^{-1}x_iT=x_{i+1}\)，且 \(x_{i+k+1}x_i=x_{i+1}\)。在基为 \(x_0,\ldots,x_k\) 的抽象自由群上，替换规则 \(x_i\mapsto x_{i+1}\)（\(i<k\)）、\(x_k\mapsto x_1x_0^{-1}\) 定义自同构；逆将 \(x_0\) 送到 \(x_k^{-1}x_0\)，将 \(x_i\) 送到 \(x_{i-1}\)（\(i>0\)）。在半直积的表示中代入 \(F=T^{k+1}x_0\) 给出反向的表示映射。因此 \(\Gamma_k\) 是自由群与无限循环群的半直积，并且无挠。}
+
+\Lang{The relation on the \(x_i\) and the inverse basis substitution can be checked without eliminating words inductively:}
+{不必逐个消去生成元，就能核查 \(x_i\) 的关系和基替换的逆：}
+\[
+ \begin{aligned}
+ x_{i+k+1}x_i
+ &=T^{-i-2(k+1)}F^2T^i\\
+ &=T^{-i-k-2}FT^{i+1}=x_{i+1},\\
+ \alpha(x_k^{-1}x_0)&=(x_1x_0^{-1})^{-1}x_1=x_0 .
+ \end{aligned}
+\]
+\Lang{Conversely, in the free-by-cyclic presentation put \(F=T^{k+1}x_0\). Since \(T^{-(k+1)}x_0T^{k+1}=x_{k+1}\) and \(x_{k+1}x_0=x_1\), this gives \(F^2=T^{2k+2}x_1=T^kFT\); the maps fix \(T\) and recover \(x_0=T^{-k-1}F\).}
+{反向地，在自由群与循环群的半直积表示中令 \(F=T^{k+1}x_0\)。由 \(T^{-(k+1)}x_0T^{k+1}=x_{k+1}\) 及 \(x_{k+1}x_0=x_1\)，得 \(F^2=T^{2k+2}x_1=T^kFT\)；这组映射固定 \(T\)，并恢复 \(x_0=T^{-k-1}F\)。}
+
+\subsection{\Lang{A linear area bound}{线性面积界}}
+\Lang{For \(k\ge3\), collapse each \(T\)-line of the universal presentation complex to a point. The lines really are copies of \(\mathbb Z\) because \(\chi(T)=1\). The result is simply connected: lift each finite edge loop by joining successive \(F\)-edges along their common \(T\)-line, fill in the universal complex, and collapse back. The original \((k+4)\)-gon becomes a triangle: only the three \(F\)-sides remain. Declare it equilateral. At a vertex of the resulting complex we still record the locations of those sides on the former \(T\)-line. Let \(p_i\) and \(m_i\) denote an outgoing and an incoming \(F\)-direction at position \(i\). The exponents \(1, k, 0\) between the \(F\)-letters give the three kinds of link edges}
+{当 \(k\ge3\) 时，把万有覆盖中的表示复形中每条 \(T\)-线收缩成一点。由于 \(\chi(T)=1\)，这些线确是 \(\mathbb Z\) 的副本。所得复形单连通：把任意有限边环的相邻 \(F\)-边沿共同 \(T\)-线接起，提升成闭路，在原万有覆盖复形中填充再收缩。原 \((k+4)\) 边形成为等边三角形，有三类角。在一个顶点处沿旧 \(T\)-线编号，\(p_i,m_i\) 分别表示下标 \(i\) 处 \(F\)-边的出、入边芽。链接边为}
+\begin{equation} p_i-p_{i+1},\qquad m_i-m_{i+k},\qquad p_i-m_i .\label{eq:link}\end{equation}
+\Lang{Figure~\ref{fig:relative-link} shows these three kinds of edges for \(k=3\).}{图~\ref{fig:relative-link} 以 \(k=3\) 为例画出了这三种边。}
+\input{figures/relative-link.tex}
+\Lang{A simple link circuit with two edges of the third kind has lengths \(kb\) and \(b\) on the other two rails for some \(b\ge1\), hence length \((k+1)b+2\). One with at least four such edges has length at least eight. There is no circuit without such edges. The Euclidean link criterion \cite[II.5.2]{bh} therefore gives a CAT(0) complex (with the usual simply connected and finite-shape hypotheses). In particular its triangles have the ordinary embedded incidences used below.}
+{含两条第三类边的简单链接回路，在前两类轨上分别走 \(kb,b\) 步（某个 \(b\ge1\)），故长 \((k+1)b+2\)。若至少有四条第三类边，则长度至少八；完全没有此类边时没有回路。因此由欧氏链接判据 \cite[II.5.2]{bh}，结合单连通性及有限种形状，所得复形为 CAT(0)；特别地，三角形具有下文所用的通常嵌入关联。}
+
+\Lang{Give positive-rail, negative-rail and joining corners respective bookkeeping angles \(8u,6u,6u\), where \(u=\pi/21\); the metric itself is still equilateral. A reduced diagram has nonbacktracking interior link paths \cite[Definition~4.3 and Theorem~4.4]{levitt}. A link walk of length six can only occur when \(k=3\), with three positive, one negative and two joining corners; longer walks have at least seven corners. Thus for each interior vertex \(v\),}
+{给正轨角、负轨角和连接角分别赋记账权角 \(8u,6u,6u\)，其中 \(u=\pi/21\)；度量本身仍为等边度量。约化填盘的内点链接路径不回退 \cite[定义~4.3 和定理~4.4]{levitt}。长度六仅在 \(k=3\) 出现，此时有三正轨角、一负轨角和两连接角；更长的路至少有七个角。因此对于每个内点 \(v\)，}
+\[
+ \sum_{\theta\ni v}\theta \ \ge\
+ \begin{cases}
+    (3\cdot8+1\cdot6+2\cdot6)u=42u=2\pi,& \text{\Lang{six corners}{六个角}},\\
+    7\cdot6u=42u=2\pi,&\text{\Lang{at least seven corners}{至少七个角}}.
+ \end{cases}
+\]
+\Lang{For the area estimate the weights compensate for the degree-six case, where three corners of the first kind occur at one vertex. Each triangle, by contrast, contains just one corner of each kind.}
+{面积估计要用到一个差别：六度内点周围有三个第一类角，而每个三角面只有每类各一个。于是给第一类角多分一些权重，就能同时控制顶点和面的曲率。}
+\Lang{A triangular face \(\tau\) has curvature \(\kappa(\tau)=(8+6+6)u-\pi=-u\). At interior vertices \(\kappa(v)=2\pi-\sum\theta\le0\); at boundary vertices \(\kappa(v)=\pi-\sum\theta\le\pi\). For a disk \(D\) of perimeter \(n\), with \(a(D)\) triangles, Gauss--Bonnet \cite[Theorem~4.8]{levitt} gives}
+{每个三角面 \(\tau\) 的曲率为 \(\kappa(\tau)=(8+6+6)u-\pi=-u\)。内点有 \(\kappa(v)=2\pi-\sum\theta\le0\)，边界点有 \(\kappa(v)=\pi-\sum\theta\le\pi\)。周长为 \(n\)、含 \(a(D)\) 个三角面的填盘 \(D\) 由 Gauss--Bonnet 公式 \cite[定理~4.8]{levitt} 得}
+\[
+ 2\pi=\sum_{v\in D^{(0)}}\kappa(v)+\sum_{\tau\in D^{(2)}}\kappa(\tau)
+ \le n\pi-a(D)\frac{\pi}{21},
+ \qquad a(D)\le 21(n-2)\le21n .
+\]
+
+\Lang{This also bounds ordinary area. If a collapsed loop revisits a vertex, split the original loop with the segment of the corresponding \(T\)-line joining the two lifts. This preserves total \(F\)-length. Immediate inverse pairs and pieces without \(F\)-edges need no faces. For a simple collapsed piece truncate each vertex of a triangular diagram. Each truncated triangle maps to its original relator polygon, using \(T\)-paths of lengths \(1,k,0\) in its corners; identified \(F\)-sides map to the same actual edge. The small remaining polygons at vertices fill on their common \(T\)-line. At boundary vertices include the prescribed old \(T\)-segments in the same way. Thus each collapsed face is restored using exactly one ordinary relator face, so the ordinary Dehn function is linear. By \cite[III.H.2.9]{bh} the group is hyperbolic.}
+{这也控制普通填盘面积。若收缩环重复经过一顶点，就沿相应 \(T\)-线将其两个提升点连起来，切开原环；各部分的 \(F\)-长之和不变。立即互逆的边对和无 \(F\)-边的片段不需关系面。对收缩后的简单片段，截去三角填盘的顶点；每个截角三角形恢复为原关系多边形，在三个角处分别用长 \(1,k,0\) 的 \(T\)-路径，共用的 \(F\)-边映至同一实际边。顶点周围余下的小多边形都可以在共同的 \(T\)-线上填充；边界点处也加入原来给定的 \(T\)-段再填。故每个收缩面恰用一个普通关系面恢复，普通 Dehn 函数为线性。由 \cite[III.H.2.9]{bh}，环境群双曲。}
+\Lang{For \(k=2\) the same ambient group is the hyperbolic group of \cite[Section~1]{ahlp}: invert the preceding automorphism and use the basis \(x_2^{-1},x_1^{-1},x_0^{-1}\). For all \(k\ge2\), Hagen--Wise \cite[Theorem~A]{hagenwise} and Agol \cite[Theorem~1.1]{agol} now give virtual compact specialness. Since a proper root of \(T\) is ruled out by \(\chi(T)=1\), the usual maximal-cyclic property of torsion-free hyperbolic groups makes \(A=\langle T\rangle\) malnormal \cite[III.\(\Gamma\).3]{bh}.}
+{当 \(k=2\)，环境群正是 \cite[第~1 节]{ahlp} 中的双曲群：取上面自同构的逆，并用基 \(x_2^{-1},x_1^{-1},x_0^{-1}\)。对所有 \(k\ge2\)，由 Hagen--Wise \cite[定理~A]{hagenwise} 和 Agol \cite[定理~1.1]{agol} 得虚紧特殊性。因 \(\chi(T)=1\) 排除 \(T\) 存在真根，根据无挠双曲群的极大循环子群性质，\(A=\langle T\rangle\) 反正规 \cite[III.\(\Gamma\).3]{bh}。}
+\subsection{\Lang{The subgroup containing the marked data}{含有标记数据的子群}}
+\begin{proposition}\label{prop:chart}
+\Lang{For \(k\ge2\), \(L_k\) is quasiconvex, has trivial intersection with every conjugate of \(A\), and \(\Gamma_k=\langle T,L_k\rangle\). The \(2(k+1)\) marked terminal labels are distinct in \(L_k\backslash\Gamma_k\). Also \(F(o)\) is not on the \(T\)-line of \(o\).}
+{对 \(k\ge2\)，\(L_k\) 拟凸，与 \(A\) 的任一共轭交平凡，且 \(\Gamma_k=\langle T,L_k\rangle\)。标记图的 \(2(k+1)\) 个终点标签在 \(L_k\backslash\Gamma_k\) 中互异。此外 \(F(o)\) 不在 \(o\) 的 \(T\)-线上。}
+\end{proposition}
+\Lang{The local core checks and their exact small cases are given in Appendix~\ref{app:core}. For generation no geometry is needed. If \(g_j=Q_j^{-1}FP_j\), then \(g_2=FT^{2k}F\) and \(Tg_3=FT^{3k}F\). Consequently \(g_2^{-1}Tg_3=F^{-1}T^kF=FT^{-1}\). This also shows why the generating set used for expansion was sufficient. Finally \(g_1\) has character \(1-k^2\ne0\), so \(L_k\ne1\).}
+{局部核心的校验和小参数的精确情形见附录 \ref{app:core}。生成性不需几何。设 \(g_j=Q_j^{-1}FP_j\)，则 \(g_2=FT^{2k}F\)，\(Tg_3=FT^{3k}F\)，所以 \(g_2^{-1}Tg_3=F^{-1}T^kF=FT^{-1}\)。这也解释了扩张部分为何只用该生成集。最后 \(g_1\) 在特征同态下的像为 \(1-k^2\ne0\)，故 \(L_k\ne1\)。}
+\section{\Lang{Proof of Theorem~\ref{th:main} and two applications}{定理 \ref{th:main} 的证明及两个应用}}
+\Lang{For \(k\ge2\) apply Theorem~\ref{th:source} to Proposition~\ref{prop:chart} and the matches of \eqref{eq:chain}. Assign unit weights to the marked edges at the retained root. Lemma~\ref{lem:lift} gives a positive periodic-displacement solution. In this lift, write \(q=f(1)\). The unmarked suffix after the initial \(T\)-mark gives \(q+k\); the subsequent \(k\)-step suffixes give the remaining chain points, without raising the level. The matches into the final \(T\)-slots similarly give \(f(q+jk)=j-1\) for \(2\le j\le k+1\). In particular \(f(q+2k)=1\), ruling out a translation. For \(k=1\), use the block \((3,10,11,6,1,2)\) with \(f(n+6)=f(n)+6\). Both sides of \eqref{eq:rec} on the first six inputs equal \((11,12,7,2,3,10)\), which suffices by periodicity.}
+{对 \(k\ge2\)，将定理 \ref{th:source} 用于命题 \ref{prop:chart} 和 \eqref{eq:chain} 的匹配。在保留下来的根处给标记边赋单位权。引理 \ref{lem:lift} 给出位移周期的正整数解。记提升中的 \(q=f(1)\)。初始 \(T\) 标记后的未标记后缀到达 \(q+k\)，后续每段 \(k\) 步给出链上其余各点且不增加层数。与最后 \(T\) 位置的匹配同样给出 \(f(q+jk)=j-1\)（\(2\le j\le k+1\)）。特别地 \(f(q+2k)=1\)，所以不是平移。当 \(k=1\) 时，取初始块 \((3,10,11,6,1,2)\)，并令 \(f(n+6)=f(n)+6\)。对前六个输入，\eqref{eq:rec} 的两边均为 \((11,12,7,2,3,10)\)，由周期性即可。}
+
+\Lang{For the displayed choices the decisive calculation is}
+{对上述选择，关键计算为}
+\[
+ \begin{gathered}
+ q=f(1),\qquad
+ \iota(P_j(o),0)=q+jk\quad(1\le j\le k+1),\\
+ \widetilde F(P_j(o),0)=(Q_j(o),0),\quad
+ \iota(Q_j(o),0)=j-1\quad(2\le j\le k+1),\\
+ f(q+2k)=1\ne q+2k+k+1 .
+ \end{gathered}
+\]
+\Lang{The second line uses that the \(F\)-edge ending at \(Q_j(o)\) is unmarked, since its target is not in \(B\).}
+{第二行使用了这样一个事实：通向 \(Q_j(o)\) 的 \(F\)-边没有标记，因为其终点不在 \(B\) 中。}
+\Lang{We can make the first value large. Fix \(M\ge k+1\). Proposition~\ref{prop:chart} gives the following inequalities at the root of the Schreier graph, so we can require the finite action to preserve them:}
+{还可以使首项任意大。给定 \(M\ge k+1\)，由命题 \ref{prop:chart}，根点满足下列不等式，故可要求有限作用保留它们：}
+\[
+ F(o)\ne T^j(o)\qquad(0\le j\le M).
+\]
+\Lang{In the order \(o,To,\ldots,T^{p-1}o\), this gives \(F(0)>M\) and therefore \(f(1)>M+1\). For any solution with displacement period \(p\), Section~\ref{sec:firstblock} shows that the remainders form a permutation. Summing the second coordinates in \eqref{eq:liftedrelation} over the first block gives}
+{在 \(o,To,\ldots,T^{p-1}o\) 的次序下，便有 \(F(0)>M\)，从而 \(f(1)>M+1\)。对任意具有位移周期 \(p\) 的解，第 \ref{sec:firstblock} 节已说明其余数构成置换。在第一组内对 \eqref{eq:liftedrelation} 两边的第二坐标求和，得}
+\[
+ 2\sum_iw(i)=\sum_iw(i)+k+1,\qquad
+ f(1)=F(0)+1+p w(0)\le(k+2)p.
+\]
+\Lang{Taking \(p\) to be the least period shows that it too goes to infinity as \(f(1)\) does.}
+{取 \(p\) 为最小周期，就看到首项趋于无穷时，最小周期也趋于无穷。}

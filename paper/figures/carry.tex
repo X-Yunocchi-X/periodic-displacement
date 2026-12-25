@@ -1,0 +1,15 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node (A) at (0,0) {$(p-2,m)$};
+\node (B) at (2.4,0) {$(p-1,m)$};
+\node (C) at (5,0) {$(0,m+1)$};
+\node (D) at (7.4,0) {$(1,m+1)$};
+\draw[->] (A) -- node[above] {$0$} (B);
+\draw[->,very thick] (B) -- node[above] {$1$} (C);
+\draw[->] (C) -- node[above] {$0$} (D);
+\draw[dashed] (3.68,-0.32)--(3.68,-0.8);
+\end{tikzpicture}
+\caption{\Lang{The marked successor edge raises the level by one. The other edges shown stay in their levels.}{带标记的后继边使层数增加一；图中其余边不改变层数。}}
+\label{fig:carry}
+\end{figure}

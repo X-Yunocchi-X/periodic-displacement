@@ -1,0 +1,107 @@
+\section{\Lang{Finding the marked arrows in a finite action}{在有限作用中找到标记图}}\label{sec:finite}
+\Lang{So far we have used a finite action with two properties: it contains a copy of the prescribed marked graph, and each of its \(T\)-cycles can be reached from the others by exchanging pieces. Separating a finite subgraph in a finite quotient gives only the first property. We use expansion to obtain the second. The first step is a quotient in which the stabilizer of the marked graph has finite image, but \(T\) still has infinite order.}
+{上一节用到的有限作用有两个条件：它须含有一份指定的标记图；各个 \(T\)-循环还须能通过交换路径片段彼此连通。用有限商分开给定的有限子图，只能保证第一个条件。第二个条件由扩张性来保证。为此先取一个商，使标记图的稳定子像成为有限群，同时 \(T\) 仍有无限阶。}
+\begin{theorem}\label{th:source}
+\Lang{Let \(\Gamma\) be a finitely presented hyperbolic virtually compact special group, \(T\) a distinguished generator, and \(A=\langle T\rangle\) malnormal infinite cyclic. Let \(L\ne1\) be quasiconvex, with \(L\cap gAg^{-1}=1\) for all \(g\), and \(\Gamma=\langle T,L\rangle\). Suppose the rooted Schreier graph \(L\backslash\Gamma\) contains finitely many marked arrows, exactly one of which is a forward \(T\)-arrow on the \(T\)-orbit of the root. Suppose each affected relator boundary has exactly two opposite marked crossings. Then any prescribed finite rooted subgraph, including the marked diagram and its incidences, survives at an \(L\)-fixed point of a finite action in which \(T\) is one cycle. Its degree can be arbitrarily large.}
+{设 \(\Gamma\) 为有限表示、双曲且虚紧特殊的群，\(T\) 是指定生成元，\(A=\langle T\rangle\) 为反正规无限循环子群。设 \(L\ne1\) 拟凸，且对所有 \(g\) 有 \(L\cap gAg^{-1}=1\)，并有 \(\Gamma=\langle T,L\rangle\)。若有根陪集图 \(L\backslash\Gamma\) 中有有限条标记边，其中恰有一条 \(T\)-边，且它为正向，位于根点的 \(T\)-轨道上。若每条受影响的关系边界恰有两次相反的标记穿越，则存在有限作用，其中 \(T\) 为单循环，并在一个由 \(L\) 固定的点保留指定的有限有根子图，包括标记图及其关联。作用的度数可任意大。}
+\end{theorem}
+\subsection{\Lang{Keep the cyclic subgroup infinite}{使循环子群保持无限}}
+\Lang{First we find a quotient \(G\) that is still hyperbolic and virtually compact special, with \(A\) embedded and malnormal, and with the image \(R\) of \(L\) finite and nontrivial. Any prescribed finite list of elements outside \(L\) is to remain outside \(R\). This is the usual weak-separation height argument with one peripheral subgroup left unfilled; the effect of this choice needs to be checked.}
+{先构造一个仍双曲且虚紧特殊的商 \(G\)，其中 \(A\) 嵌入且反正规，\(L\) 的像 \(R\) 有限且非平凡。给定的有限多个 \(L\) 外元素应仍在 \(R\) 外。这沿用了弱可分性的高度论证，但特意不填充一个外周子群；需要检查这样做的影响。}
+\Lang{At a stage where the image \(H\) of \(L\) is infinite and quasiconvex, add \(A\) to the peripheral structure induced by the malnormal core of \(H\) \cite[Appendix~A, especially Definition A.7 and Section A.5]{agol}. Each core peripheral contains, up to conjugacy, a subgroup of finite index coming from an intersection of conjugates of \(H\); the disjointness from conjugates of \(A\) makes the enlarged family almost malnormal. It is a family of quasiconvex subgroups, so it gives a relatively hyperbolic structure \cite[Theorem~2.6]{msqt}. The subgroup \(H\) is relatively quasiconvex by undistortion \cite[Theorem~1.5]{hruska}, with no induced horoball over \(A\).}
+{在 \(L\) 的像 \(H\) 尚无限拟凸时，将 \(A\) 加入由 \(H\) 的反正规核心诱导的外周结构 \cite[附录~A，尤其定义 A.7 和 A.5 节]{agol}。核心中的每个外周子群含有一个有限指数子群，后者共轭于若干 \(H\) 共轭子群的交；与 \(A\) 的各共轭子群交平凡保证扩大后的族仍几乎反正规。因其各成员拟凸，该族给出相对双曲结构 \cite[定理~2.6]{msqt}。由无畸变性，\(H\) 相对拟凸 \cite[定理~1.5]{hruska}，其诱导尖点空间不含落在 \(A\) 类外周子群上的尖点球。}
+\Lang{Fill the core peripherals by sufficiently deep normal subgroups of finite index, and fill \(A\) by the trivial subgroup. The kernel choices in \cite[Appendix A.5]{agol} give \(H\)-fillings; sufficiently long \(H\)-fillings satisfy the finite \(H\)-wide tests \cite[Lemma~3.7]{gm}. The new peripheral quotients are finite or infinite cyclic, so \cite[Theorem~2.7]{msqt} gives the required ambient specialness and hyperbolicity. The long filling theorem \cite[Theorem~A.21]{agol} embeds \(A\) as a peripheral subgroup of the relatively hyperbolic quotient. In a relatively hyperbolic group peripheral subgroups are almost malnormal; since \(A\) is torsion-free, it is malnormal. We preserve the list of outside elements by \cite[Proposition~4.7]{gm} and a chosen nonidentity element of \(L\) by finite-set injectivity.}
+{在核心外周子群中取足够深的有限指数正规子群作填充核，而对 \(A\) 取平凡填充核。文献 \cite[附录 A.5]{agol} 的选核方法给出 \(H\)-填充；足够长的 \(H\)-填充满足所需的有限 \(H\)-宽条件 \cite[引理~3.7]{gm}。新外周商是有限群或无限循环群，故 \cite[定理~2.7]{msqt} 给出环境群的虚紧特殊性和双曲性。由长填充定理 \cite[定理~A.21]{agol}，\(A\) 嵌入相对双曲的商，并仍是外周子群。外周子群几乎反正规；由于 \(A\) 无挠，这里就是反正规。用 \cite[命题~4.7]{gm} 保持外部元素的区分，再用有限集单射性保留 \(L\) 中预先选定的一个非单位元。}
+
+\Lang{Write \(H'\) for the new image. We must still exclude accidental intersections with the surviving conjugates of \(A\). In the proof of \cite[Proposition~4.5]{gm}, a geodesic from \(1\) to \(h\in H'\) lies at bounded distance from the image of the old cusped \(H\)-space. That image has no positive-depth vertex in the surviving \(A\)-horoballs. Thus there is a fixed bound \(M_0\) on the depth of those geodesics in every such horoball. Replace each horizontal edge of depth at most \(M_0\) by at most \(2^{M_0}\) bottom edges and omit the vertical edges. Excursions into the other horoballs can be replaced by bounded-length paths along the bottom: their peripheral groups are finite, and there are only finitely many types. Hence for a constant \(C\) independent of \(h\),}
+{记新像为 \(H'\)。还必须排除它与保留的 \(A\) 共轭产生的意外交。由 \cite[命题~4.5 的证明]{gm}，从 \(1\) 到 \(h\in H'\) 的测地线位于旧 \(H\) 尖点空间像的有界邻域内；该像在保留下来的 \(A\) 类尖点球中没有正深度顶点。因此这些测地线在每个这样的尖点球中的深度都有统一上界 \(M_0\)。把深度至多 \(M_0\) 的每条水平边换成至多 \(2^{M_0}\) 条底层边，去掉竖边。其余尖点球对应的外周群都有限，且类型有限，故每一段进入这类尖点球的路径都能换成有界长度的底层路径。于是存在与 \(h\) 无关的常数 \(C\)，使}
+\[
+ |h|_{\bar G}\le C\,d_{\mathrm{cusp}}(1,h)\qquad(h\in H').
+\]
+\Lang{If \(gT^jg^{-1}\in H'\) for \(j\ne0\), put \(h_m=gT^{jm}g^{-1}\). The ambient word length grows at least linearly in \(|m|\), since an infinite cyclic subgroup in a word-hyperbolic group is undistorted. On the other hand, entering the horoball on \(A\) to logarithmic depth gives a logarithmic path to \(T^{jm}\); the two \(g\)-segments add only a constant. This contradicts the preceding inequality:}
+{若 \(j\ne0\) 且 \(gT^jg^{-1}\in H'\)，令 \(h_m=gT^{jm}g^{-1}\)。由于字双曲群的无限循环子群无畸变，环境字长至少随 \(|m|\) 线性增长。另一方面，在 \(A\) 的尖点球中进入对数深度，就有一条到 \(T^{jm}\) 的对数长度路径；前后的 \(g\) 路径只增加常数。这与前一估计矛盾：}
+\[
+ |h_m|_{\bar G}\ge c|m|-C_0,\qquad
+ d_{\mathrm{cusp}}(1,h_m)\le C_1+C_2\log(1+|m|).
+\]
+\Lang{There is consequently no infinite induced peripheral for \(H'\). Relative quasiconvexity and \cite[Theorems~1.4 and~10.5]{hruska} yield undistortion, hence word-quasiconvexity. In the old group every intersection realizing maximal ordinary height lies in a core peripheral: if a strictly smaller intersection were still infinite, adjoining its extra cosets would contradict maximality. Each old intersection realizing that height is therefore parabolic. Relative height cannot increase by \cite[Theorem~7.15]{gm}; in the new group it agrees with ordinary height for \(H'\).}
+{因此 \(H'\) 没有无限的诱导外周子群。由相对拟凸性及 \cite[定理~1.4 和~10.5]{hruska} 得无畸变性，进而得到字拟凸性。在旧群中，实现最大普通高度的交必包含在一个核心外周子群中：若还可通过附加陪集取得更小的无限交，就会与最大性矛盾。因此这些达到最大高度的交均为抛物子群。由 \cite[定理~7.15]{gm}，相对高度不会增加，而新群中 \(H'\) 的相对高度与普通高度相等。}
+\Lang{For clarity, if \(\mathcal P_H\) is the malnormal-core peripheral family, the actual quotient at one such step is}
+{具体来说，若 \(\mathcal P_H\) 为反正规核心给出的外周族，一步所得的商为}
+\[
+ \bar G=G/\langle\!\langle\,N_P:\ P\in\mathcal P_H\cup\{A\}\,\rangle\!\rangle,
+ \qquad [P:N_P]<\infty\ (P\in\mathcal P_H),\qquad N_A=1.
+\]
+\Lang{Let \(h_G(H)\) denote ordinary height and \(h_{G,\mathcal P}(H)\) relative height in the enlarged peripheral family. The strict inequality used in the induction is}
+{令 \(h_G(H)\) 表示普通高度，\(h_{G,\mathcal P}(H)\) 表示在扩大后的外周族下的相对高度。归纳所用的严格不等式为}
+\begin{equation}
+  h_{\bar G}(\bar H)
+   =h_{\bar G,\bar{\mathcal P}}(\bar H)
+   \le h_{G,\mathcal P}(H)
+   <h_G(H).
+ \label{eq:heightdrop}
+\end{equation}
+\Lang{The first equality uses exclusion of the surviving \(A\)-cusp; the middle inequality is the filling theorem; the last inequality uses the original peripheral family. These are different steps and, in particular, the first equality is not a consequence of height monotonicity.}
+{第一处等号用到了排除保留的 \(A\) 尖点，中间不等式来自填充定理，最后的严格不等式来自原外周族。这是三个不同的步骤，第一处等号尤其不是高度单调性的结论。}
+
+\subsection{\Lang{Expansion across unions of cycles}{循环并集之间的扩张}}
+\Lang{The group \(G\) is not virtually cyclic: an infinite malnormal cyclic subgroup of a virtually cyclic group would be the whole group, contrary to \(R\ne1\) and \(A\cap R=1\). It is linear over \(\mathbb Q\) by virtual specialness, by embedding the special subgroup in a right-angled Artin group and inducing a rational representation \cite{haglundwise,davis}. Let \(S\) be the connected solvable radical of the identity component of its Zariski closure. Then \(G\cap S\) is a finite normal group, since solvable subgroups of a hyperbolic group are elementary and an infinite elementary normal subgroup forces the group to be elementary. Any finite normal subgroup centralizes a nonzero power of \(T\), and hence lies in the torsion-free malnormal subgroup \(A\). It is therefore trivial. Passing to the algebraic quotient by \(S\) gives a faithful rational representation with perfect Zariski identity component. Put it in \(\mathrm{GL}_D(\mathbb Z[1/a])\) for some \(a,D\).}
+{\(G\) 不是虚循环群：在虚循环群中，无限反正规循环子群只能是全群，而 \(R\ne1\) 且 \(A\cap R=1\)。由虚特殊性，把特殊有限指数子群嵌入直角 Artin 群，再诱导有理表示，可知 \(G\) 在 \(\mathbb Q\) 上线性 \cite{haglundwise,davis}。记其 Zariski 闭包的单位分支的连通可解根基为 \(S\)。则 \(G\cap S\) 为有限正规子群，因为双曲群的可解子群是初等的，而无限初等正规子群将迫使全群初等。任一有限正规子群都中心化 \(T\) 的某个非零幂，故由反正规性包含于无挠的 \(A\)，只能平凡。取关于 \(S\) 的代数商，得到忠实有理表示，其 Zariski 单位分支为完满群。将它写在某个 \(\mathrm{GL}_D(\mathbb Z[1/a])\) 中。}
+\Lang{Choose an odd prime \(\ell\nmid a\), and let \(Q_r\) be the reduction modulo \(\ell^r\). By super-approximation \cite[Theorem~1]{sg}, these groups expand uniformly for the generating set \(T,T^{-1},R\setminus\{1\}\). The same cut inequality holds on \(X_r=R\backslash Q_r\), by taking inverse images in \(Q_r\). Finite distinctions are preserved for large \(r\). If \(\mu\) is the order of \(T\) modulo \(\ell\) and \(s=v_\ell(T^\mu-I)\), then \(N=\operatorname{ord}_{Q_r}(T)=\mu\ell^{\max(0,r-s)}\). Indeed, for an integral matrix congruent to the identity modulo \(\ell\), the least entry valuation of its difference from the identity increases by exactly one on taking the \(\ell\)-th power, by the binomial formula; exponents prime to \(\ell\) preserve it. In particular \(\log|Q_r|=O(r)=o(N)\).}
+{选奇素数 \(\ell\nmid a\)，记模 \(\ell^r\) 约化为 \(Q_r\)。超逼近定理 \cite[定理~1]{sg} 保证它们关于生成集 \(T,T^{-1},R\setminus\{1\}\) 一致扩张。把子集取逆像到 \(Q_r\)，可知 \(X_r=R\backslash Q_r\) 也满足同一割不等式。\(r\) 足够大时可保留任意固定的有限区分。若 \(\mu\) 是 \(T\) 模 \(\ell\) 的阶，\(s=v_\ell(T^\mu-I)\)，则 \(N=\operatorname{ord}_{Q_r}(T)=\mu\ell^{\max(0,r-s)}\)。确实，对模 \(\ell\) 同余于单位阵的整矩阵，二项式公式表明取 \(\ell\) 次幂令其与单位阵之差的最小条目赋值恰增加一；指数与 \(\ell\) 互素则保持此赋值。因此 \(\log|Q_r|=O(r)=o(N)\)。}
+\Lang{List the objects of the rooted marked pattern: a marked arrow has its generator and a source label; a relation boundary has its relator type and a start label. Choose representative words \(c_i\) for these labels, distinct modulo \(L\) for each fixed type. The incidence table records the relator position of each crossing. Its transports are right multiplication by elements of \(L\), because the two corresponding representatives differ by a left \(L\)-factor in path order. Thus at the \(R\)-orbit of \(Rq\), all the would-be object labels are \(Rq\,u c_i\), \(u\in R\). If they are distinct within each type, the pattern really has the prescribed incidences, and left multiplication of the \(u\)-labels gives compatible permutations transitive on its \(T\)-marks. At the distinguished root the original pattern is retained by the protected finite distinctions. Protect all marked boundary arrows, all words and edges in the given finite subgraph, and paths for a finite generating set of \(L\), including any further vertex distinctions these data require.}
+{列出根标记图样的各对象：对标记边记录生成元和源点标签，对关系边界记录关系类型及起点标签。选代表字 \(c_i\)，同一类型的不同对象在模 \(L\) 的右陪集中互异。关联表记录穿越在关系字中的位置。其传递由 \(L\) 元素作右乘给出，因为按路径顺序读字时，相应代表的差是左侧的 \(L\) 因子。故在 \(Rq\) 的 \(R\)-轨道中预期的对象标签为 \(Rq\,u c_i\)，\(u\in R\)。若同一类型内这些标签互异，则得到的图样确有指定关联；对 \(u\) 作左乘给出相容置换，并在 \(T\) 标记上作用传递。由已保护的有限区分，指定的根保有原图样。同时保护所有标记边界上的边、给定有限子图的字和边，以及 \(L\) 的一组有限生成字路径；这些数据需要的其他顶点区分也一并保护。}
+\subsubsection*{\Lang{Counting repeated labels}{重复标签不多}}
+\Lang{We bound collisions before choosing disjoint copies. Put}
+{在选择互不干扰的图样前，先估计碰撞。记}
+\[
+ \mathcal D=R\cup\bigcup_{i\ne j,\ \text{same type}}R c_i c_j^{-1}R .
+\]
+
+\Lang{A collision of distinct indexed objects of the same type has the form \(Rq\,a c_i=Rq\,b c_j\), with \(a,b\in R\). A trivial left multiplier cannot produce such a collision, by the protected distinctions and injectivity on \(R\). A nontrivial multiplier gives}
+{同一类型中不同带编号对象的碰撞形如 \(Rq\,a c_i=Rq\,b c_j\)，其中 \(a,b\in R\)。受保护的区分与 \(R\) 上的单射性排除了平凡左乘子。非平凡左乘子给出}
+\[
+ q^{-1}u q=b c_jc_i^{-1}a^{-1}=:b_0\in\mathcal D,\qquad u\in R\setminus\{1\}.
+\]
+\Lang{For large \(r\) an infinite-order \(b_0\) cannot appear, since the reductions of its first \(d=|R|\) positive powers are nonidentity, whereas the order of \(u\) is at most \(d\). For a nonidentity finite-order \(b_0\), set \(M=\operatorname{Ad}(T^\mu)\) on the matrix space, with \(\mu\) as above. Then \(M\equiv I\bmod\ell\) and \((M-I)b_0\ne0\) by malnormality of the infinite cyclic group. Write \(v_\ell\) for minimum entry valuation. The same binomial argument as for \(T^\mu\) gives, for any positive integer \(j\),}
+{当 \(r\) 足够大时，无限阶元素 \(b_0\) 不会出现，因为其前 \(d=|R|\) 个正幂约化后仍非单位，而 \(u\) 的阶至多为 \(d\)。对非单位的有限阶 \(b_0\)，令 \(M=\operatorname{Ad}(T^\mu)\) 作用于矩阵空间，\(\mu\) 如前。此时 \(M\equiv I\bmod\ell\)，由无限循环子群的反正规性有 \((M-I)b_0\ne0\)。以 \(v_\ell\) 记条目的最小赋值，同一二项式论证对任一正整数 \(j\) 给出}
+\[
+ s_{b_0}:=v_\ell((M-I)b_0),\qquad
+ v_\ell((M^j-I)b_0)=s_{b_0}+v_\ell(j).
+\]
+\Lang{Indeed, for an \(\ell\)-th power, the term \(\ell(M-I)b_0\) has valuation \(s_{b_0}+1\), strictly less than all later terms \(\binom{\ell}{t}(M-I)^{t-1}(M-I)b_0\). For a prime-to-\(\ell\) power the first term keeps its valuation, and iteration gives the formula. Consequently the \(T^\mu\)-conjugacy orbit of \(b_0\) after reduction has size \(\ell^{\max(0,r-s_{b_0})}\). Along one old \(T\)-cycle write \(q=q_0T^v\); solutions of the collision equation differ by elements stabilizing \(b_0\) under \(T\)-conjugation. Hence any pair \((u,b_0)\) contributes at most \(N/\ell^{\max(0,r-s_{b_0})}=O(1)\) exponents, and the entire fixed list excludes only \(O(1)\) positions per old cycle.}
+{事实上，取 \(\ell\) 次幂时，首项 \(\ell(M-I)b_0\) 的赋值为 \(s_{b_0}+1\)，严格小于其余项 \(\binom{\ell}{t}(M-I)^{t-1}(M-I)b_0\)。取与 \(\ell\) 互素的幂时，首项的赋值不变；迭代即得公式。因此约化后 \(b_0\) 在 \(T^\mu\) 共轭下的轨道大小是 \(\ell^{\max(0,r-s_{b_0})}\)。沿任一旧 \(T\)-循环写 \(q=q_0T^v\)，碰撞方程任意两解之差都在 \(b_0\) 的 \(T\)-共轭稳定子中。因此每对 \((u,b_0)\) 至多贡献 \(N/\ell^{\max(0,r-s_{b_0})}=O(1)\) 个指数，固定有限表一共只排除每个旧循环上的 \(O(1)\) 个位置。}
+\subsubsection*{\Lang{Choosing disjoint copies}{选出互不干扰的副本}}
+\Lang{Two eligible patterns conflict if they share a marked arrow or an affected boundary. A prescribed object of a prescribed type and a slot word \(c_i\) determine the corresponding input phase by inverting that word. Thus the conflict degree is bounded by a constant \(\Delta\), independent of \(r\), and only a bounded number of patterns touch the fixed protected subgraph.}
+{若两个可用图样共用一条标记边或一个受影响边界，便称它们冲突。给定类型的对象与位置字 \(c_i\) 后，逆读该字即确定输入相位。因此冲突图的度有与 \(r\) 无关的上界 \(\Delta\)，且只有有界多个图样触及受保护的固定子图。}
+\Lang{The assumption on the marked \(T\)-arrow is used here. Its source word can be chosen as a power of \(T\), say \(T^j\). The copy indexed by \(Rq u\) then has its marked \(T\)-arrow at \(Rq uT^j\), on the same cycle as \(Rq u\). Thus a family of marks associated to an \(R\)-orbit joins precisely the \(T\)-cycles met by that orbit.}
+{此处要用到关于唯一标记 \(T\)-边的假设。它的起点可用某个字 \(T^j\) 表示。于是从 \(Rq u\) 出发的副本，其标记 \(T\)-边在 \(Rq uT^j\) 处，与 \(Rq u\) 位于同一个循环。因此，与一个 \(R\)-轨道对应的一组标记恰好连接该轨道所经过的 \(T\)-循环。}
+
+\Lang{Let \(\varepsilon>0\) be the fixed edge expansion constant, \(U\) a union of old cycles, and \(h\) the smaller number of cycles on the two sides. Each cycle has at least \(N/d\) points, and no \(T\)-edge crosses this cut. An \(R\)-orbit accounts for at most \(d^2\) crossing edges. Charging a discarded orbit to one of its incident positions on the side with \(h\) cycles costs at most \(O(h)\) orbits in total, including those hitting the protected subgraph. Thus the number \(B_h\) of eligible orbits crossing this cut satisfies}
+{设 \(\varepsilon>0\) 为固定的边扩张常数，\(U\) 为若干旧循环的并，\(h\) 为割两侧循环个数的较小值。每个循环至少有 \(N/d\) 个点，且没有 \(T\)-边跨割。一个 \(R\)-轨道至多贡献 \(d^2\) 条跨割边。将每个删除的轨道计在含 \(h\) 个循环的一侧的相应位置上，共至多删除 \(O(h)\) 个轨道；这笔费用包括触及受保护子图的轨道。因此跨割的可用轨道数 \(B_h\) 满足}
+\[
+ \begin{aligned}
+ |\partial U|&\ge\varepsilon\min(|U|,|U^c|)\ge\varepsilon hN/d,\\
+ B_h&\ge(\varepsilon/d^3)Nh-C h\ge aNh,\qquad a=\varepsilon/(2d^3),
+ \end{aligned}
+\]
+\Lang{for all sufficiently large \(r\), uniformly over the cuts.}
+{这里 \(r\) 充分大，且估计对所有割一致成立。}
+\Lang{Independently select eligible patterns with fixed probability \(\eta\in(0,1)\), and keep a selected one only if none of its neighbors in the conflict graph is selected. For any cut take a subcollection of its crossing patterns at mutual conflict-graph distance at least three, of size at least \(c'Nh/(1+\Delta^2)\), where \(\Delta\) is the degree bound. Their survival events are independent, each with probability at least \(\eta(1-\eta)^\Delta\). The probability of missing this cut is at most \(\exp(-c''Nh)\). There are at most \(|Q_r|^h\) cuts of size \(h\), and \(N/\log|Q_r|\to\infty\); the sum of these probabilities tends to zero. The surviving patterns can thus be chosen disjoint with connected incidence among all old \(T\)-cycles. If there is only one old cycle, no joining is needed.}
+{以固定概率 \(\eta\in(0,1)\) 独立选取各可用图样；只有其所有冲突邻居都未被选取时，才将它留下。对任一割，从跨割图样中取一个在冲突图上两两距离至少三的子族，大小至少 \(c'Nh/(1+\Delta^2)\)，其中 \(\Delta\) 是度数上界。它们能否被留下彼此独立，每个概率至少 \(\eta(1-\eta)^\Delta\)。割上一个图样都不留下的概率至多为 \(\exp(-c''Nh)\)。大小为 \(h\) 的割至多有 \(|Q_r|^h\) 个，而 \(N/\log|Q_r|\to\infty\)，故这些概率之和趋于零。因此可以选出互不冲突且连通所有旧 \(T\)-循环的图样。如果本来只有一个循环，则不必拼接。}
+
+\Lang{To write the estimate explicitly, put \(\rho=\eta(1-\eta)^\Delta\) and \(b_r=\rho aN/(1+\Delta^2)-\log|Q_r|\). Greedy selection gives at least \(B_h/(1+\Delta^2)\) patterns with disjoint closed neighborhoods. The union bound is}
+{具体地，令 \(\rho=\eta(1-\eta)^\Delta\)、\(b_r=\rho aN/(1+\Delta^2)-\log|Q_r|\)。贪心选取至少能得到 \(B_h/(1+\Delta^2)\) 个闭邻域互不相交的图样。对所有割求概率上界：}
+\[
+ \begin{aligned}
+ {\mathbb P}(\text{\Lang{some cut missed}{某个割未命中}})
+ &\le \sum_{h\ge1}|Q_r|^h(1-\rho)^{B_h/(1+\Delta^2)}\\
+ &\le \sum_{h\ge1}e^{-b_rh}
+ =\frac{e^{-b_r}}{1-e^{-b_r}}\longrightarrow0 .
+ \end{aligned}
+\]
+\Lang{In the last step, \(b_r\to+\infty\) since \(N/\log|Q_r|\to\infty\).}
+{这里 \(b_r\to+\infty\)，因为 \(N/\log|Q_r|\to\infty\)。}
+
+\Lang{In each of the first collections of marks we may choose the forward \(T\)-arrow to point from low to high. If necessary, reverse all the end labels of a whole copy of the marked graph before using it. There are exactly two opposite crossings in each affected boundary, and the slot matching in a family preserves both arcs of that boundary, so this change preserves compatibility. The chosen disjoint families now meet every cycle and connect them as in Section~\ref{sec:join}. Apply Theorem~\ref{th:join}. The unused rooted copy retains all specified words, edges and comparisons. Since the generator paths of \(L\) were protected, its root is \(L\)-fixed. The original degree is at least \(N/|R|\), which tends to infinity. This proves Theorem~\ref{th:source}. In particular one obtains finite-index subgroups \(K\) approaching \(L\) on any finite list of words, with \(\Gamma=K A\); a nested tower is not asserted. Avoidance of conjugates of \(A\) is necessary for the unbounded degree conclusion: if \(T^j\ne1\) lies in a conjugate of \(L\), every such degree divides \(|j|\).}
+{第一组标记中，可令正向 \(T\)-边都从低端指向高端；必要时，把一个标记图副本所有边的高低端同时互换。每条受影响的边界只有两次方向相反的穿越，副本间的位置匹配同时保留了两段弧，所以互换不影响匹配。各个互不干扰的图样与每个循环相交，并按第 \ref{sec:join} 节的办法将它们连通。现在应用定理 \ref{th:join}。未动的有根副本保留指定的字、边及不等关系。\(L\) 的生成路径均受保护，因此根由 \(L\) 固定。原作用的度数至少为 \(N/|R|\)，可任意大。这证明定理 \ref{th:source}。特别地，可以得到有限指数子群 \(K\)，它们在给定有限字集上与 \(L\) 一致，且 \(\Gamma=K A\)；这里不声称有嵌套覆盖塔。避开 \(A\) 的共轭也是度数无界所必需的：若 \(T^j\ne1\) 属于 \(L\) 的某个共轭，则每个这样的度数都整除 \(|j|\)。}

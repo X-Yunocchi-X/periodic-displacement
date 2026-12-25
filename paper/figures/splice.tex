@@ -1,0 +1,18 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.7cm,every node/.style={inner sep=2pt}, >=Stealth]
+\foreach \x/\s in {0/old,6/new}{
+  \node at (\x+1.5,3) {$\mathrm{\s}$};
+  \foreach \y/\a/\b in {2/x/u,0/y/v}{
+    \node (\s\a) at (\x,\y) {$\a$};
+    \node (\s\b) at (\x+3,\y) {$\b$};
+  }
+}
+\draw[->] (oldx)--(oldu);
+\draw[->] (oldy)--(oldv);
+\draw[->,blue!70!black] (newx) to[bend left=14] (newv);
+\draw[->,blue!70!black] (newy) to[bend right=14] (newu);
+\end{tikzpicture}
+\caption{\Lang{A target switch for two marked arrows of the same generator. The low sources \(x,y\) stay fixed, while the high targets \(u,v\) are exchanged. A relator remains valid only when the indexed high arcs at these ends match.}{同一生成元的两条标记边互换终点。低端起点 \(x,y\) 不动，高端终点 \(u,v\) 互换。只有带编号的高侧弧按端点匹配时，关系才仍然成立。}}
+\label{fig:splice}
+\end{figure}

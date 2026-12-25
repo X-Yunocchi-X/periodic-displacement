@@ -1,0 +1,50 @@
+{
+  "closed": true,
+  "layerCounts": [
+    {
+      "v": 50,
+      "z": 43,
+      "e": 71,
+      "sp": 204,
+      "tr": 180,
+      "chi": -2,
+      "nodes": 99,
+      "rounds": 7,
+      "folds": 6
+    },
+    {
+      "v": 114,
+      "z": 106,
+      "e": 159,
+      "sp": 480,
+      "tr": 417,
+      "chi": -2,
+      "nodes": 307,
+      "rounds": 9,
+      "folds": 87
+    }
+  ],
+  "terminal": [
+    3,
+    4,
+    8,
+    0,
+    6,
+    15
+  ],
+  "cycles": [],
+  "O": 0,
+  "D0": 1,
+  "paths": {
+    "positive": {
+      "found": false,
+      "walked": 5,
+      "stopped": -1
+    },
+    "negative": {
+      "found": false,
+      "walked": 11,
+      "stopped": -1
+    }
+  }
+}

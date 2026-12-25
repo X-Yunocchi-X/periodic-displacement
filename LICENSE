@@ -1,0 +1,50 @@
+License Scope
+=============
+
+This repository contains two categories of original materials with distinct
+licenses:
+
+1. Verification Scripts, Finite Certificates, and Original Lean 4 Code
+   (`verification/`, `certificates/`, `formalization/`, `paper/build.sh`,
+   `paper/compare_editions.py`):
+   Licensed under the MIT License below.
+
+2. Paper Manuscript and Original Figures (`paper/en/`, `paper/zh/`,
+   `paper/shared/`, `paper/figures/`, `paper/references.bib`):
+   Copyright (c) 2026, Yufeng Sun. All rights reserved.
+   The manuscript and original figures are provided for reading, personal
+   study, and academic reference only. Redistribution, modification, or
+   commercial use of the paper text or figures without prior written
+   permission from the author is not permitted.
+
+3. Third-Party Dependencies (Not Vendored):
+   - Lean 4 (`v4.19.0`) and Mathlib4 (`v4.19.0`, commit
+     `c44e0c8ee63ca166450922a373c7409c5d26b00b`) are distributed under the
+     Apache License 2.0 by their respective authors and are not vendored in
+     this repository.
+   - Node.js standard library modules used by `verification/*.js` require no
+     external npm packages.
+
+------------------------------------------------------------------------------
+MIT License (Verification Scripts, Certificates, and Original Lean 4 Code)
+------------------------------------------------------------------------------
+
+Copyright (c) 2026 Yufeng Sun <sundaemon2003@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
